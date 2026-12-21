@@ -388,7 +388,7 @@ describe('ConfigManager', () => {
         expect(await fs.pathExists(hookPath)).toBe(true);
 
         const hookContent = await fs.readFile(hookPath, 'utf8');
-        expect(hookContent).toContain('hardcoded-api-detector');
+        expect(hookContent).toContain('hardcoded-detector');
         expect(hookContent).toContain('--staged');
       });
 
