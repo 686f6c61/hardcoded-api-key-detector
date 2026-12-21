@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light;
+  font: 1rem/1.6 system-ui, sans-serif;
+  color: #172033;
+  background: #f3f5f8;
+}
+
+main {
+  max-inline-size: 42rem;
+  margin: clamp(1rem, 5vw, 4rem) auto;
+  padding: clamp(1rem, 5vw, 2rem);
+  background: #fff;
+  border: 1px solid #ced5df;
+}
+
+dt { font-weight: 700; }
+dd { margin: 0 0 0.75rem; }
+a { color: #183788; }

@@ -6,7 +6,7 @@
  * @license MIT
  */
 
-const { execSync } = require('child_process');
+const { execSync, spawnSync } = require('child_process');
 const fs = require('fs-extra');
 const path = require('path');
 
@@ -40,7 +40,7 @@ describe('CLI Interface', () => {
     test('should show version information', () => {
       const output = execSync(`node ${cliPath} --version`, { encoding: 'utf8' });
       
-      expect(output).toContain('1.0.0');
+      expect(output.trim()).toBe(require('../package.json').version);
     });
   });
 
@@ -84,22 +84,16 @@ describe('CLI Interface', () => {
     });
 
     test('should output JSON format', () => {
-      try {
-        execSync(`node ${cliPath} scan . --output json`, { encoding: 'utf8', stdio: 'pipe' });
-      } catch (error) {
-        // Exit code 1 means issues were found (expected)
-        let output = error.stdout || error.message;
-        // Extract JSON from output (skip INFO logs)
-        const jsonStart = output.indexOf('{');
-        if (jsonStart !== -1) {
-          output = output.substring(jsonStart);
-        }
-        const parsed = JSON.parse(output);
-        expect(parsed.metadata).toBeDefined();
-        expect(parsed.summary).toBeDefined();
-        expect(parsed.findings).toBeDefined();
-        expect(parsed.findings.length).toBeGreaterThan(0);
-      }
+      const result = spawnSync(process.execPath, [cliPath, 'scan', '.', '--output', 'json'], {
+        encoding: 'utf8'
+      });
+      expect(result.status).toBe(1);
+      const jsonStart = result.stdout.indexOf('{');
+      expect(jsonStart).toBeGreaterThanOrEqual(0);
+      const parsed = JSON.parse(result.stdout.substring(jsonStart));
+      expect(parsed.metadata).toBeDefined();
+      expect(parsed.summary).toBeDefined();
+      expect(parsed.findings.length).toBeGreaterThan(0);
     });
 
     test('should save JSON output to file', async () => {
@@ -258,6 +252,15 @@ describe('CLI Interface', () => {
       
       expect(output).toContain('[SUCCESS] Git hooks installed successfully');
       expect(fs.existsSync('.git/hooks/pre-commit')).toBe(true);
+    });
+
+    test('pre-commit hook uses the local binary and preserves its exit status', async () => {
+      execSync(`node ${cliPath} install-hooks`, { encoding: 'utf8' });
+      await fs.outputFile('node_modules/.bin/hardcoded-detector',
+        '#!/bin/sh\nprintf "%s\\n" "$@"\nexit 1\n', { mode: 0o755 });
+      const result = spawnSync('sh', ['.git/hooks/pre-commit'], { encoding: 'utf8' });
+      expect(result.status).toBe(1);
+      expect(result.stdout.trim().split('\n')).toEqual(['scan', '--staged']);
     });
 
     test('should scan staged files with --staged flag', () => {

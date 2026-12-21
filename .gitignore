@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
 yarn.lock
 pnpm-lock.yaml
 
@@ -52,7 +51,7 @@ custom-patterns-test.json
 # Reports
 *.html
 !landing/index.html
-!examples/example-report.html
+!landing/public/examples/example-report.html
 *.xml
 *.csv
 security-report.*

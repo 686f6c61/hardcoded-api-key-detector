@@ -1,0 +1,10 @@
+SYNTHETIC EXAMPLE REPORT
+Illustration only. No real scan data or credentials.
+
+Total illustrative findings: 1
+Location: demo/settings.js:12
+Severity: high
+Type: Hardcoded service credential
+Value: [REDACTED]
+
+Keep actual reports private.
