@@ -1,9 +1,43 @@
 @import "tailwindcss";
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
   margin: 0;
+}
+
+@layer components {
+  .section {
+    @apply px-4 py-16 sm:px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply mb-3 break-words font-mono text-3xl font-bold sm:text-4xl;
+  }
+
+  .section-subtitle {
+    @apply mx-auto max-w-2xl text-lg text-gray-700;
+  }
+
+  .btn-primary, .btn-secondary {
+    @apply min-h-11 rounded border px-5 py-2.5 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .btn-primary {
+    @apply border-black bg-black text-white hover:bg-gray-800;
+  }
+
+  .btn-secondary {
+    @apply border-gray-300 bg-white text-black hover:border-black;
+  }
+
+  .code-block {
+    @apply min-w-0 overflow-x-auto rounded border border-gray-200 bg-gray-50 p-4;
+  }
 }

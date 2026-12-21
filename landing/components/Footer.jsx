@@ -5,7 +5,7 @@ export default function Footer() {
     {
       title: 'Resources',
       items: [
-        { name: 'Documentation', href: '#', icon: FiBook },
+        { name: 'Documentation', href: 'https://github.com/686f6c61/hardcoded-api-key-detector#readme', icon: FiBook },
         { name: 'GitHub Repository', href: 'https://github.com/686f6c61/hardcoded-api-key-detector', icon: FiGithub },
         { name: 'npm Package', href: 'https://www.npmjs.com/package/hardcoded-api-key-detector', icon: FiPackage },
         { name: 'Report Issues', href: 'https://github.com/686f6c61/hardcoded-api-key-detector/issues', icon: FiAlertCircle },
@@ -23,10 +23,10 @@ export default function Footer() {
               Comprehensive security tool to detect hardcoded API keys, tokens, and sensitive credentials in your codebase
             </p>
             <div className="flex space-x-4">
-              <a href="https://github.com/686f6c61/hardcoded-api-key-detector" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+              <a href="https://github.com/686f6c61/hardcoded-api-key-detector" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" className="text-gray-400 hover:text-white transition-colors">
                 <FiGithub className="w-6 h-6" />
               </a>
-              <a href="https://www.npmjs.com/package/hardcoded-api-key-detector" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+              <a href="https://www.npmjs.com/package/hardcoded-api-key-detector" target="_blank" rel="noopener noreferrer" aria-label="npm Package" className="text-gray-400 hover:text-white transition-colors">
                 <FiPackage className="w-6 h-6" />
               </a>
             </div>
@@ -58,7 +58,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
-          <p>MIT License | Version 1.0.0</p>
+          <p>MIT License</p>
           <p className="mt-2 md:mt-0">Created by 686f6c61</p>
         </div>
       </div>

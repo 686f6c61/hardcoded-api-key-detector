@@ -7,33 +7,31 @@ export default function Examples() {
         <div className="text-center mb-16">
           <h2 className="section-title">Examples</h2>
           <p className="section-subtitle">
-            View real scan reports and explore use cases
+            Explore redacted sample reports. The examples below are synthetic and contain no real scan data.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-12">
           <a
             href="/examples/example-report.html"
-            target="_blank"
             className="block p-8 border-2 border-gray-200 hover:border-black transition-colors group"
           >
             <FiCode className="w-12 h-12 mb-4 group-hover:scale-110 transition-transform" />
-            <h3 className="text-2xl font-mono font-bold mb-2">Interactive HTML Report</h3>
+            <h3 className="text-2xl font-mono font-bold mb-2">HTML Report</h3>
             <p className="text-gray-600 mb-4">
-              Comprehensive visual report with 2,921 findings, syntax highlighting, and interactive filtering
+              See how a report presents the location, severity, and type of a finding.
             </p>
             <p className="font-mono text-sm text-black">View Example →</p>
           </a>
 
           <a
             href="/examples/example-report.txt"
-            target="_blank"
             className="block p-8 border-2 border-gray-200 hover:border-black transition-colors group"
           >
             <FiFileText className="w-12 h-12 mb-4 group-hover:scale-110 transition-transform" />
             <h3 className="text-2xl font-mono font-bold mb-2">Text Report</h3>
             <p className="text-gray-600 mb-4">
-              Simple text-based format showing file paths, line numbers, and detected tokens
+              See a plain-text finding with a placeholder path and a redacted value.
             </p>
             <p className="font-mono text-sm text-black">View Example →</p>
           </a>

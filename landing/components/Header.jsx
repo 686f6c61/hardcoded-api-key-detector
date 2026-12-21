@@ -10,7 +10,7 @@ export default function Header() {
     { name: 'Quick Start', href: '#quickstart' },
     { name: 'CLI Reference', href: '#cli' },
     { name: 'Examples', href: '#examples' },
-    { name: 'API', href: '#api' },
+    { name: 'API', href: 'https://github.com/686f6c61/hardcoded-api-key-detector#programmatic-api-usage' },
   ];
 
   return (
@@ -18,13 +18,13 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
-            <a href="#" className="text-xl font-mono font-bold text-black">
+            <a href="#" className="text-sm sm:text-xl font-mono font-bold text-black">
               hardcoded-api-key-detector
             </a>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8">
+          <nav aria-label="Main navigation" className="hidden lg:flex space-x-4 xl:space-x-8">
             {navigation.map((item) => (
               <a
                 key={item.name}
@@ -36,13 +36,13 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden lg:flex items-center space-x-4">
             <a
               href="https://github.com/686f6c61/hardcoded-api-key-detector"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-700 hover:text-black transition-colors"
-              title="GitHub Repository"
+              aria-label="GitHub Repository"
             >
               <FiGithub className="w-6 h-6" />
             </a>
@@ -51,7 +51,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-700 hover:text-black transition-colors"
-              title="npm Package"
+              aria-label="npm Package"
             >
               <SiNpm className="w-6 h-6" />
             </a>
@@ -59,8 +59,12 @@ export default function Header() {
 
           {/* Mobile menu button */}
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-gray-700 hover:text-black"
+            type="button"
+            aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setIsOpen((open) => !open)}
+            className="lg:hidden text-gray-700 hover:text-black"
           >
             {isOpen ? <FiX className="w-6 h-6" /> : <FiMenu className="w-6 h-6" />}
           </button>
@@ -68,9 +72,9 @@ export default function Header() {
       </div>
 
       {/* Mobile Navigation */}
-      {isOpen && (
-        <div className="md:hidden border-t border-gray-200">
-          <nav className="px-4 py-4 space-y-2">
+      {(
+        <div id="mobile-menu" hidden={!isOpen} className="lg:hidden border-t border-gray-200">
+          <nav aria-label="Mobile navigation" className="px-4 py-4 space-y-2">
             {navigation.map((item) => (
               <a
                 key={item.name}
@@ -84,6 +88,7 @@ export default function Header() {
             <div className="flex space-x-4 pt-4 border-t border-gray-200">
               <a
                 href="https://github.com/686f6c61/hardcoded-api-key-detector"
+                aria-label="GitHub Repository"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-700 hover:text-black"
@@ -92,6 +97,7 @@ export default function Header() {
               </a>
               <a
                 href="https://www.npmjs.com/package/hardcoded-api-key-detector"
+                aria-label="npm Package"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-700 hover:text-black"

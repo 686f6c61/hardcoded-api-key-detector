@@ -1,24 +1,51 @@
-name: Publish to NPM
+name: Validate CLI and website
 
 on:
+  pull_request:
   push:
     branches: [main]
 
-jobs:
-  publish:
-    runs-on: ubuntu-latest
-    environment: NPMJS
+permissions:
+  contents: read
 
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['22', '24']
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          registry-url: 'https://registry.npmjs.org'
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run test:unit -- --runInBand
+      - run: npm audit --omit=dev --audit-level=moderate
 
-      - run: npm install
-
-      - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: landing/package-lock.json
+      - run: npm ci
+        working-directory: landing
+      - run: npm run lint
+        working-directory: landing
+      - run: npm audit --audit-level=moderate
+        working-directory: landing
+      - run: docker build -t detector-site .
+      - name: Smoke-test the production image
+        run: |
+          docker run --rm -d --name detector-site -p 127.0.0.1:8080:8080 detector-site
+          test "$(docker exec detector-site id -u)" = 101
+          test "$(curl --retry 5 --retry-connrefused -fsS http://localhost:8080/healthz)" = ok
+          curl -fsS http://localhost:8080/ | grep -q '<title>Hardcoded API Key Detector'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/assets/missing.js)" = 404
+          curl -fsS http://localhost:8080/examples/example-report.html | grep -q 'Synthetic example report'
+          curl -fsS http://localhost:8080/examples/example-report.txt | grep -q 'Value: \[REDACTED\]'

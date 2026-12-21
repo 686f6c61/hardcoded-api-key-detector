@@ -5,11 +5,11 @@ export default function Hero() {
     <section className="pt-32 pb-20 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="text-center">
-          <h1 className="text-5xl md:text-6xl font-mono font-bold text-black mb-6">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-mono font-bold text-black mb-6">
             Hardcoded API Key Detector
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-4xl mx-auto">
-            Comprehensive security tool to detect hardcoded API keys, tokens, and sensitive credentials in your codebase before they reach production
+            Scan your source files locally for hardcoded API keys, tokens, and credentials before they reach production. No source upload required.
           </p>
 
           {/* Stats */}
@@ -19,16 +19,12 @@ export default function Hero() {
               <span className="font-bold">245+</span>
             </div>
             <div className="flex items-center space-x-2">
-              <span className="text-gray-500">Node:</span>
-              <span className="font-bold">14+</span>
+              <span className="text-gray-500">Runs:</span>
+              <span className="font-bold">Locally</span>
             </div>
             <div className="flex items-center space-x-2">
               <span className="text-gray-500">License:</span>
               <span className="font-bold">MIT</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <span className="text-gray-500">Version:</span>
-              <span className="font-bold">1.0.0</span>
             </div>
           </div>
 

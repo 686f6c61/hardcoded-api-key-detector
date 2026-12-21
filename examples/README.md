@@ -41,19 +41,7 @@ This directory contains example files for testing the Hardcoded API Detector.
 
 ## Example Reports
 
-This directory includes real example reports generated from scanning the test files:
-
-- **example-report.txt** - Text format report showing file:line - token format
-- **example-report.html** - HTML format report with interactive filtering and syntax highlighting
-
-These reports were generated with:
-```bash
-# Text report
-hardcoded-detector scan examples/ --severity high --output txt --file examples/example-report.txt
-
-# HTML report
-hardcoded-detector scan examples/ --severity high --output html --file examples/example-report.html
-```
+The website provides [HTML](https://hardcoded-api-key-detector.686f6c61.dev/examples/example-report.html) and [text](https://hardcoded-api-key-detector.686f6c61.dev/examples/example-report.txt) illustrations built from synthetic, redacted data. Actual reports may contain credential matches and source context; do not commit or publish them.
 
 ## Testing the Detector
 
@@ -84,10 +72,10 @@ npx hardcoded-detector scan examples/ --severity low
 npx hardcoded-detector scan examples/ --output json --file examples-report.json
 
 # HTML report (interactive visual report)
-npx hardcoded-detector scan examples/ --severity high --output html --file examples/example-report.html
+npx hardcoded-detector scan examples/ --severity high --output html --file security-report.html
 
 # TXT report (simple text format)
-npx hardcoded-detector scan examples/ --severity high --output txt --file examples/example-report.txt
+npx hardcoded-detector scan examples/ --severity high --output txt --file security-report.txt
 
 # CSV output (for spreadsheet analysis)
 npx hardcoded-detector scan examples/ --output csv --file examples-report.csv
@@ -95,8 +83,6 @@ npx hardcoded-detector scan examples/ --output csv --file examples-report.csv
 # JUnit XML (for CI/CD integration)
 npx hardcoded-detector scan examples/ --output junit --file examples-report.xml
 ```
-
-The `example-report.txt` and `example-report.html` files in this directory are real examples generated from scanning these test files.
 
 ### Test specific files
 

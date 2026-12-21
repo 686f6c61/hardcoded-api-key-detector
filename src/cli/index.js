@@ -313,7 +313,7 @@ program
 
         // Exit with error code if critical or high severity issues found
         if (results.summary.critical > 0 || results.summary.high > 0) {
-          process.exit(1);
+          process.exitCode = 1;
         }
         return;
       }
@@ -375,13 +375,13 @@ program
 
       // Exit with error code if critical or high severity issues found
       if (results.summary.critical > 0 || results.summary.high > 0) {
-        process.exit(1);
+        process.exitCode = 1;
       }
 
     } catch (error) {
       logger.error('Scan failed', { error: error.message, stack: error.stack });
       console.error(chalk.red('[ERROR]'), error.message);
-      process.exit(1);
+      process.exitCode = 1;
     }
   });
 
@@ -403,7 +403,7 @@ program
     } catch (error) {
       logger.error('Initialization failed', { error: error.message });
       console.error(chalk.red('[ERROR]'), error.message);
-      process.exit(1);
+      process.exitCode = 1;
     }
   });
 
@@ -419,12 +419,12 @@ program
         console.log(chalk.green('[SUCCESS] Git hooks installed successfully'));
       } else {
         console.log(chalk.red('[ERROR] Failed to install git hooks'));
-        process.exit(1);
+        process.exitCode = 1;
       }
     } catch (error) {
       logger.error('Hook installation failed', { error: error.message });
       console.error(chalk.red('[ERROR]'), error.message);
-      process.exit(1);
+      process.exitCode = 1;
     }
   });
 
@@ -459,7 +459,7 @@ program
     } catch (error) {
       logger.error('Pattern listing failed', { error: error.message });
       console.error(chalk.red('[ERROR]'), error.message);
-      process.exit(1);
+      process.exitCode = 1;
     }
   });
 
